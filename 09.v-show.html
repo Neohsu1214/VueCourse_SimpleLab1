@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <script src="vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <div id="app">
         <button @click="show = !show">Switch</button>
@@ -24,10 +24,11 @@
 </body>
 
 <script>
-    new Vue({
-        el: '#app',
-        data: {
-            show: true
+    Vue.createApp({
+        data() {
+            return {
+                show: true
+            }
         },
         computed: {
 
@@ -38,7 +39,7 @@
         methods: {
 
         }
-    });
+    }).mount('#app');
 </script>
 
 

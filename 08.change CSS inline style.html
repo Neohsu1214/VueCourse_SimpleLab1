@@ -14,7 +14,7 @@
 </head>
 
 <body>
-    <script src="vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <div id="app">
         <!-- 注意，原本 css style 的 backgroud-color ，在 vue判斷式中要改成 backgroundColor -->
@@ -32,11 +32,12 @@
 </body>
 
 <script>
-    new Vue({
-        el: '#app',
-        data: {
-            color: 'gray',
-            width: 100
+    Vue.createApp({
+        data() {
+            return {
+                color: 'gray',
+                width: 100
+            }
         },
         computed: {
             myStyle: function() {
@@ -52,7 +53,7 @@
         methods: {
 
         }
-    });
+    }).mount('#app');
 </script>
 
 

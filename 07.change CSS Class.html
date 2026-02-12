@@ -26,7 +26,7 @@
 </head>
 
 <body>
-    <script src="vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <div id="app">
         <!-- 此範例說明 CSS Class也可以隨著Vue的事件而動態附加新的定義 -->
@@ -50,11 +50,12 @@
 </body>
 
 <script>
-    new Vue({
-        el: '#app',
-        data: {
-            attachRed: false,
-            color: 'green'
+    Vue.createApp({
+        data() {
+            return {
+                attachRed: false,
+                color: 'green'
+            }
         },
         computed: {
             divClasses: function () {
@@ -70,7 +71,7 @@
         methods: {
 
         }
-    });
+    }).mount('#app');
 </script>
 
 

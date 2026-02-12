@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <script src="vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <div id="app">
         <h1>{{ title}}</h1>
@@ -18,10 +18,12 @@
 </body>
 
 <script>
-    var vm = new Vue({
+    var app = Vue.createApp({
         //el: '#app',
-        data: {
-            title: "This is a title!"
+        data() {
+            return {
+                title: "This is a title!"
+            }
         },
         computed: {
 
@@ -35,14 +37,14 @@
     });
 
     // 透過事後註冊的方式，指定要把 Vue instance 註冊給哪一個 template 使用！
-    vm.$mount('#app');
+    var vm = app.mount('#app');
 
-    
+
     // 以下為超級不建議的用法
-    var vm2 = new Vue({
+    var app2 = Vue.createApp({
         template: '<h1>Hello!</h1>'
     });
-    document.getElementById('app2').appendChild(vm2.$el);
+    app2.mount('#app2');
 </script>
 
 

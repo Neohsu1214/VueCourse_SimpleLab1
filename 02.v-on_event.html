@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <div id="app">
         <!-- 透過 v-on 將 template 中的資料，傳給 Vue 變數 -->
@@ -32,14 +32,15 @@
     </div>
 
     <script>
-        new Vue({
-            el: '#app',
-            data: {
-                number: 0,
-                x: 0,
-                y: 0,
-                number2: 0,
-                number3: 0
+        Vue.createApp({
+            data() {
+                return {
+                    number: 0,
+                    x: 0,
+                    y: 0,
+                    number2: 0,
+                    number3: 0
+                }
             },
             methods: {
                 increase: function () {
@@ -51,12 +52,12 @@
                 },
                 increaseBy: function (step, event) {
                     this.number2 = this.number2 + step;
-                }, 
+                },
                 alertMe: function() {
                     alert('Alert! ');
                 }
             }
-        });
+        }).mount('#app');
     </script>
 
 </body>

@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <script src="vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <div id="app1">
         <h1>{{ title }}</h1>
@@ -22,10 +22,11 @@
 </body>
 
 <script>
-    var vm1 = new Vue({
-        el: '#app1',
-        data: {
-            title: 'This is title for VM1!'
+    var vm1 = Vue.createApp({
+        data() {
+            return {
+                title: 'This is title for VM1!'
+            }
         },
         computed: {
 
@@ -36,11 +37,12 @@
         methods: {
 
         }
-    });
-    var vm2 = new Vue({
-        el: '#app2',
-        data: {
-            title: 'This is title for VM2!'
+    }).mount('#app1');
+    var vm2 = Vue.createApp({
+        data() {
+            return {
+                title: 'This is title for VM2!'
+            }
         },
         computed: {
 
@@ -53,7 +55,7 @@
                 vm1.title = 'VM1 title is changed by VM2 Object!!!';
             }
         }
-    });
+    }).mount('#app2');
 
     // 當宣告了變數承接 Vue instance後，一般的 javascript 也可以存取 Vue instance內的資料或功能了！
     setTimeout(function() {
@@ -73,10 +75,11 @@
         title: 'Title for Vue3!'
     };
 
-    var vm3 = new Vue({
-        el: '#app3',
-        data: dataForVue3
-    });
+    var vm3 = Vue.createApp({
+        data() {
+            return dataForVue3
+        }
+    }).mount('#app3');
 
     // 判斷兩者是否相同
     console.log(vm3.$data === data);

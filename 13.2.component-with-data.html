@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <script src="vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <div id="app">
         <hello>Inside of Vue instance! </hello>
@@ -21,7 +21,8 @@
         status: 'Critical'
     }; 
 
-    Vue.component('hello', {
+    const app = Vue.createApp({});
+    app.component('hello', {
         data: function() {
             // 資料會一起改變
             return theData
@@ -37,10 +38,7 @@
             }
         },
     });
-
-    new Vue({
-        el: '#app'
-    });
+    app.mount('#app');
 
 </script>
 
