@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <script src="vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <div id="app">
         <h1>{{title}}</h1>
@@ -17,10 +17,11 @@
 </body>
 
 <script>
-    new Vue({
-        el: '#app',
-        data: {
-            title: "This is title!"
+    Vue.createApp({
+        data() {
+            return {
+                title: "This is title!"
+            }
         },
         computed: {
 
@@ -34,7 +35,7 @@
                 this.$refs.h2Title.innerText="Title h2 is changed!";
             }
         }
-    });
+    }).mount('#app');
 </script>
 
 

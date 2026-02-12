@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <script src="vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <div id="app">
         <button v-on:click="changeLink">Click to change link</button>
@@ -18,17 +18,18 @@
     </div>
 
     <script>
-        new Vue({
-            el: '#app',
-            data: {
-                link: 'http://google.com'
+        Vue.createApp({
+            data() {
+                return {
+                    link: 'http://google.com'
+                }
             },
             methods: {
                 changeLink: function(event) {
                     this.link = 'http://apple.com'
                 }
             }
-        });
+        }).mount('#app');
     </script>
 
 </body>

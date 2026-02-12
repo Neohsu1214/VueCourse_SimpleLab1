@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <script src="vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <div id="app">
         <button @click="ingredients.push('spice')">Add a spice!</button>
@@ -73,14 +73,15 @@
 </body>
 
 <script>
-    new Vue({
-        el: '#app',
-        data: {
-            ingredients: ['meat', 'fruit', 'cookies'],
-            persons: [
-                {name: 'Max', age: 27, color: 'red'},
-                {name: 'Anna', age: 'unknown', color: 'blue'}
-            ]
+    Vue.createApp({
+        data() {
+            return {
+                ingredients: ['meat', 'fruit', 'cookies'],
+                persons: [
+                    {name: 'Max', age: 27, color: 'red'},
+                    {name: 'Anna', age: 'unknown', color: 'blue'}
+                ]
+            }
         },
         computed: {
 
@@ -91,7 +92,7 @@
         methods: {
 
         }
-    });
+    }).mount('#app');
 </script>
 
 
